@@ -1,71 +1,110 @@
-# Starbucks-customer-clustering
-silhouette 0.30 vs 0.26、ARI 0.48
 # Starbucks Customer Segmentation with Clustering
 
 ## Overview
 
-This project applies unsupervised machine learning techniques to segment Starbucks customers based on demographic and membership information. The goal is to identify groups of customers with similar characteristics that could help businesses better understand customer behavior and develop targeted marketing strategies.
+This project applies unsupervised machine learning techniques to segment Starbucks customers based on demographic and membership information. The goal is to identify customer groups with similar characteristics and explore how these segments can support more effective, personalized marketing strategies.
 
-Two clustering algorithms, **K-means** and **Gaussian Mixture Models (GMM)**, were implemented and compared to evaluate their effectiveness in identifying meaningful customer segments.
+I implemented and compared two clustering algorithms, **K-means** and **Gaussian Mixture Models (GMM)**, to identify patterns in customer age, income, and membership history. I also used Principal Component Analysis (PCA) to visualize the customer data and evaluate the resulting clusters.
 
 ## Dataset and Features
 
-The analysis uses three customer features:
+The analysis uses approximately 15,000 Starbucks customer records and three features:
 
 - **Age:** Customer age.
 - **Income:** Customer annual income.
-- **Membership Date:** Date the customer became a Starbucks Rewards member.
+- **Membership Date:** Date the customer joined Starbucks Rewards.
 
-The membership date was converted from its original YYYYMMDD format into the number of days since January 1, 1970. Features were standardized using `StandardScaler` to ensure that differences in numerical scales did not disproportionately influence clustering.
+The membership date was converted into the number of days since January 1, 1970. All three features were standardized using Scikit-learn's `StandardScaler` before clustering.
 
 ## Methodology
 
-The project followed these steps:
+1. **Data preprocessing:** Selected customer demographic and membership features and converted membership dates into numerical values.
+2. **Feature scaling:** Standardized the features using `StandardScaler`.
+3. **Dimensionality reduction:** Applied PCA to reduce the three standardized features into two principal components for visualization. The first two components explained 77% of the total variance.
+4. **K-means clustering:** Implemented K-means with Euclidean distance and a deterministic sharding initialization method. Used the elbow method and within-cluster sum of squares (WSS) to select the number of clusters.
+5. **Gaussian Mixture Models:** Applied GMM and compared Bayesian Information Criterion (BIC) and Integrated Completed Likelihood (ICL) to select the number of components.
+6. **Model evaluation:** Compared clustering quality using silhouette scores and Adjusted Rand Index (ARI).
+7. **Customer profiling:** Examined cluster sizes, average age, income, and membership history to develop customer personas and marketing recommendations.
 
-1. **Data preprocessing:** Selected relevant customer features and handled membership date conversion.
-2. **Feature scaling:** Applied standardization to age, income, and membership date.
-3. **K-means clustering:** Implemented K-means clustering to group customers based on distances between observations and cluster centers.
-4. **Gaussian Mixture Models:** Applied GMM to identify clusters using probabilistic assignments.
-5. **Model evaluation:** Compared clustering performance using silhouette scores and Adjusted Rand Index (ARI).
+## Cluster Visualizations
 
-Both algorithms were evaluated using three clusters.
+### PCA Visualization
 
-## Results
+PCA was used to project the standardized customer data into two dimensions, making it easier to visualize the customer groups.
+
+**K-means Clustering**
+
+![K-means PCA visualization](images/kmeans_pca.png)
+
+**Gaussian Mixture Model Clustering**
+
+![GMM PCA visualization](images/gmm_pca.png)
+
+The PCA visualizations show how each algorithm separates customers into groups based on their demographic and membership characteristics.
+
+### 3D Customer Segmentation
+
+Interactive 3D scatter plots were also created using Plotly to visualize customer clusters using the original features: age, membership date, and income.
+
+- K-means 3D visualization
+- GMM 3D visualization
+
+These plots provide another perspective on how customer groups differ across the three original features.
+
+## Customer Segment Profiles
+
+The cluster profiles revealed meaningful differences in customer demographics and membership history.
+
+### K-means Segments
+
+| Cluster | Customers | Average Age | Average Income |
+|---|---:|---:|---:|
+| 0 | 5,668 | 66 | $84,865 |
+| 1 | 5,983 | 45 | $50,852 |
+| 2 | 3,174 | 52 | $58,087 |
+
+- **Cluster 0 – Affluent Older Customers:** Older customers with the highest average income, making them potential targets for premium products and exclusive rewards.
+- **Cluster 1 – Younger, Budget-Conscious Customers:** Younger customers with comparatively lower incomes, making them potential targets for affordable deals and discounts.
+- **Cluster 2 – Long-Time, Moderate-Income Customers:** Customers with moderate incomes and earlier membership dates, making them potential targets for loyalty rewards and retention campaigns.
+
+## Model Evaluation
+
+The two clustering algorithms were evaluated using silhouette scores and Adjusted Rand Index.
 
 | Evaluation Metric | K-means | GMM |
 |---|---:|---:|
-| Number of clusters | 3 | 3 |
 | Silhouette Score | 0.30 | 0.26 |
+| Number of clusters in reported profiles | 3 | 3 |
 
-The Adjusted Rand Index between the two clustering methods was **0.48**, indicating moderate agreement between their cluster assignments.
+**Adjusted Rand Index (ARI): 0.48**
 
-K-means produced the higher silhouette score, suggesting better-defined clusters for this dataset.
+K-means achieved a slightly higher silhouette score, indicating somewhat better-defined clusters on this dataset. The ARI of 0.48 indicates moderate agreement between the two clustering approaches, suggesting that they identify some similar customer groups while assigning other customers differently.
 
-### K-means Customer Segments
+## Marketing Recommendations
 
-The three K-means clusters showed the following average characteristics:
+I recommend using **K-means segmentation** for targeted marketing because it achieved the higher silhouette score and produced customer groups with useful demographic differences.
 
-| Cluster | Average Age | Average Income |
-|---|---:|---:|
-| 0 | 65.98 | $84,865 |
-| 1 | 44.62 | $50,852 |
-| 2 | 52.12 | $58,087 |
+Potential marketing strategies include:
 
-These results reveal differences in customer demographics and income levels across the three segments.
+- **Cluster 0:** Offer premium drinks, exclusive promotions, and personalized rewards to higher-income customers.
+- **Cluster 1:** Provide affordable drink deals, discounts, and value-oriented promotions.
+- **Cluster 2:** Encourage continued engagement through loyalty rewards, membership bonuses, and retention campaigns.
 
-## Conclusion
-
-K-means performed slightly better than GMM based on the silhouette score and was selected as the preferred clustering method. The resulting customer segments demonstrate how unsupervised learning can uncover patterns in customer data without requiring predefined labels.
-
-This project provided hands-on experience with data preprocessing, feature engineering, clustering algorithms, and evaluating unsupervised machine learning models.
+These segments could help Starbucks develop more relevant promotions instead of using the same marketing strategy for every customer.
 
 ## Technologies
 
 - Python
-- NumPy
 - Pandas
+- NumPy
 - Matplotlib
+- Plotly
 - Scikit-learn
+- PCA
 - K-means Clustering
 - Gaussian Mixture Models (GMM)
 - StandardScaler
+
+## Key Takeaways
+
+This project strengthened my understanding of unsupervised machine learning, dimensionality reduction, clustering algorithms, and model evaluation. It also demonstrated how customer segmentation can turn raw demographic data into actionable business insights and targeted marketing strategies.
