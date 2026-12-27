@@ -32,13 +32,15 @@ The membership date was converted into the number of days since January 1, 1970.
 
 A PCA scatter plot visualizes the four customer groups identified by K-means. A 3D scatter plot also displays the clusters using the original age, income, and membership date features.
 
-![K-means PCA visualization](images/kmeans_pca.png)
+<img width="695" height="560" alt="Screen Shot 2026-12-26 at 8 20 39 PM" src="https://github.com/user-attachments/assets/36d6c26f-2eef-4d65-bfe5-096005448bb4" />
+
 
 ### Gaussian Mixture Model: 3 Customer Segments
 
 A corresponding PCA scatter plot visualizes the three groups identified by GMM. The 3D visualization provides another perspective on how GMM groups customers based on their demographic and membership characteristics.
 
-![GMM PCA visualization](images/gmm_pca.png)
+<img width="750" height="562" alt="Screen Shot 2026-12-26 at 8 23 20 PM" src="https://github.com/user-attachments/assets/859cc76f-5cda-4e75-b301-1024105e6dd6" />
+
 
 ## Model Evaluation
 
